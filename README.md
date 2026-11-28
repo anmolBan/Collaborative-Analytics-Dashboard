@@ -1,5 +1,8 @@
 # Collaborative Analytics Dashboard
 
+[![CI](https://github.com/anmolBan/Collaborative-Analytics-Dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/anmolBan/Collaborative-Analytics-Dashboard/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 A full-stack collaborative analytics dashboard built with a Turborepo monorepo. The app combines a Next.js dashboard, Prisma/PostgreSQL data layer, role-based team access, editable dashboard widgets, anomaly alerts, and a WebSocket collaboration service for live presence and dashboard update broadcasts.
 
 ## Features
@@ -198,3 +201,11 @@ npm run db:generate     Generate Prisma client
 npm run db:migrate      Run Prisma dev migrations
 npm run db:seed         Seed demo data
 ```
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+[MIT](LICENSE) © Anmol Bansal
