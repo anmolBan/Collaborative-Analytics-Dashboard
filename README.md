@@ -1,5 +1,8 @@
 # Collaborative Analytics Dashboard
 
+[![CI](https://github.com/anmolBan/Collaborative-Analytics-Dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/anmolBan/Collaborative-Analytics-Dashboard/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 A full-stack collaborative analytics dashboard built with a Turborepo monorepo. The app combines a Next.js dashboard, Prisma/PostgreSQL data layer, role-based team access, editable dashboard widgets, anomaly alerts, and a WebSocket collaboration service for live presence and dashboard update broadcasts.
 
 ## Features
@@ -46,19 +49,15 @@ packages/
 
 ## Environment Variables
 
-Create environment files for local development. At minimum, the web app and database package need database and auth secrets, and the WebSocket app needs the same JWT secret.
+Each workspace loads its own `.env` file, so copy the example in each one and fill in your values:
 
-Example root or app env values:
-
-```env
-DATABASE_URL=postgresql://USER:PASSWORD@HOST:PORT/DATABASE
-JWT_SECRET=replace-with-a-long-random-secret
-NEXTAUTH_SECRET=replace-with-a-long-random-secret
-NEXTAUTH_URL=http://localhost:3000
-WEBSOCKET_URL=ws://localhost:8080
-NEXT_PUBLIC_WEBSOCKET_URL=ws://localhost:8080
-WEBSOCKET_PORT=8080
+```bash
+cp apps/web/.env.example apps/web/.env              # DATABASE_URL, NEXTAUTH_*, JWT_SECRET, WebSocket URLs
+cp apps/websocket/.env.example apps/websocket/.env  # JWT_SECRET (same as web), WEBSOCKET_PORT
+cp packages/db/.env.example packages/db/.env        # DATABASE_URL for Prisma migrate / seed
 ```
+
+Use the same `JWT_SECRET` in `apps/web` and `apps/websocket`.
 
 The frontend resolves the WebSocket URL in this order:
 
@@ -198,3 +197,11 @@ npm run db:generate     Generate Prisma client
 npm run db:migrate      Run Prisma dev migrations
 npm run db:seed         Seed demo data
 ```
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+[MIT](LICENSE) © Anmol Bansal
